@@ -1,0 +1,783 @@
+/* ==========================================================================
+   1. Global reset and page foundation
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial Black', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+
+:root {
+    --bg-black: #050508;
+    --text-white: #ffffff;
+    --text-grey: #7c889b;
+    --accent-purple: #9200ff;
+    --accent-pink: #ff0055;
+
+    /* Brand Accent Highlights */
+    --color-mongo: #47a248;
+    --color-express: #ffffff;
+    --color-react: #00d8ff;
+    --color-node: #6cc24a;
+    --color-js: #f7df1e;
+    --color-html: #e34f26;
+    --color-css: #1572b6;
+    --color-python: #3776ab;
+    --color-java: #f89917;
+    --color-cpp: #00599c;
+    --color-c: #a8b9cc;
+
+    /* 3D Circular Transform Mechanics Matrix */
+    --angle: 90deg;
+    /* 4 Projects = 360 / 4 */
+    --tz: 290px;
+    /* Center Radius Separation Anchor */
+}
+
+html,
+body {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    perspective: 1000px;
+}
+
+/* ==========================================================================
+   2. Animated space grid background
+   ========================================================================== */
+.animated-space-grid {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background-image:
+        linear-gradient(to right, rgba(146, 0, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(146, 0, 255, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 1;
+    pointer-events: none;
+    transform: rotateX(60deg) translateZ(-500px);
+    animation: gridTravel 25s infinite linear, rotate3d 40s infinite linear;
+    transform-style: preserve-3d;
+}
+
+@keyframes rotate3d {
+    0% {
+        transform: rotateX(60deg) rotateY(0deg) rotateZ(0deg) translateZ(-500px);
+    }
+
+    100% {
+        transform: rotateX(60deg) rotateY(360deg) rotateZ(15deg) translateZ(-500px);
+    }
+}
+
+.ambient-dust {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 20%, #050508 100%),
+        radial-gradient(circle at 20% 30%, rgba(255, 0, 85, 0.04) 0%, transparent 40%);
+    z-index: 2;
+    pointer-events: none;
+    animation: ambientShift 15s ease-in-out infinite;
+}
+
+@keyframes ambientShift {
+
+    0%,
+    100% {
+        background: radial-gradient(circle at 50% 50%, transparent 20%, #050508 100%),
+            radial-gradient(circle at 20% 30%, rgba(255, 0, 85, 0.04) 0%, transparent 40%);
+    }
+
+    50% {
+        background: radial-gradient(circle at 55% 45%, transparent 25%, #050508 100%),
+            radial-gradient(circle at 25% 35%, rgba(255, 0, 85, 0.06) 0%, transparent 50%);
+    }
+}
+
+/* ==========================================================================
+   2b. Floating light particles in the background
+   ========================================================================== */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(146, 0, 255, 0.15) 0%, transparent 2%),
+        radial-gradient(circle at 80% 80%, rgba(255, 0, 85, 0.1) 0%, transparent 3%),
+        radial-gradient(circle at 40% 60%, rgba(0, 216, 255, 0.08) 0%, transparent 2.5%),
+        radial-gradient(circle at 90% 10%, rgba(146, 0, 255, 0.12) 0%, transparent 2%);
+    background-size: 200% 200%;
+    animation: ambientFloat 20s ease-in-out infinite;
+}
+
+@keyframes ambientFloat {
+
+    0%,
+    100% {
+        background-position: 0% 0%, 100% 100%, 50% 50%, 0% 100%;
+    }
+
+    50% {
+        background-position: 100% 100%, 0% 0%, 50% 50%, 100% 0%;
+    }
+}
+
+/* ==========================================================================
+   3. Top navigation bar styling
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.2rem 4.5rem;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: linear-gradient(to bottom, var(--bg-black) 50%, transparent);
+    backdrop-filter: blur(5px);
+}
+
+.navbar .logo {
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.navbar nav a {
+    color: var(--text-grey);
+    text-decoration: none;
+    margin-left: 2.5rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-family: sans-serif;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.navbar nav a:hover {
+    color: var(--text-white);
+}
+
+/* ==========================================================================
+   4. Page layout and hero section
+   ========================================================================== */
+.page-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 4.5rem;
+    position: relative;
+    z-index: 10;
+}
+
+.section {
+    min-height: 100vh;
+    padding: 140px 0 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-sec {
+    justify-content: space-between;
+    padding-top: 200px;
+    padding-bottom: 90px;
+}
+
+.giant-heading {
+    font-size: 8.2vw;
+    font-weight: 900;
+    letter-spacing: -4px;
+    line-height: 0.85;
+    text-align: center;
+    background: linear-gradient(180deg, #fff 50%, #2b2b3a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeInType 3.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInType {
+    0% {
+        opacity: 0;
+        letter-spacing: -4px;
+    }
+
+    100% {
+        opacity: 1;
+        letter-spacing: -4px;
+    }
+}
+
+.hero-interactive-zone {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    margin-top: auto;
+    width: 100%;
+}
+
+.text-left-block .tagline {
+    font-size: 0.85rem;
+    font-family: sans-serif;
+    font-weight: 700;
+    line-height: 1.5;
+    max-width: 260px;
+}
+
+/* Profile Circle Box Levitation Frame */
+.avatar-center-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.avatar-sphere {
+    width: 195px;
+    height: 195px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #fff;
+    box-shadow: 0 0 45px rgba(146, 0, 255, 0.35);
+    animation: coreFloat 4.5s infinite ease-in-out;
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.5s;
+    background: #0d0d13;
+}
+
+.avatar-sphere:hover {
+    transform: scale(1.08) rotateY(15deg);
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 50px rgba(255, 0, 85, 0.5);
+}
+
+.avatar-sphere img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.btn-right-block {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.pill-btn {
+    padding: 1.2rem 2.6rem;
+    border-radius: 50px;
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    transition: transform 0.3s ease, background-color 0.3s;
+}
+
+.pill-btn:hover {
+    transform: scale(1.05);
+    background-color: var(--accent-purple);
+    color: #fff;
+}
+
+/* ==========================================================================
+   5. Section headings and content blocks
+   ========================================================================== */
+.sec-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4rem;
+    border-bottom: 2px solid #14141f;
+    padding-bottom: 1.5rem;
+}
+
+.sec-number {
+    font-size: 1.1rem;
+    color: var(--accent-pink);
+    margin-right: 1rem;
+    font-family: sans-serif;
+    font-weight: 700;
+}
+
+.sec-header h2 {
+    font-size: 2.4rem;
+    letter-spacing: -1px;
+}
+
+.list-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 3.5rem 0;
+    border-bottom: 1px solid #14141f;
+}
+
+.row-left h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.5px;
+}
+
+.row-left .institution {
+    font-family: sans-serif;
+    color: var(--text-grey);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.row-right p {
+    font-family: sans-serif;
+    color: var(--text-grey);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 480px;
+}
+
+/* ==========================================================================
+   6. Technology logo grid and ticker
+   ========================================================================== */
+.logo-skills-row {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+}
+
+.logo-skills-marquee {
+    display: flex;
+    width: 200%;
+    animation: skillTicker 18s linear infinite;
+}
+
+.logo-skills-grid {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+    flex-wrap: nowrap;
+}
+
+.logo-card {
+    background: #0c0c12;
+    border: 1px solid #141424;
+    min-width: 130px;
+    height: 130px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.4s;
+}
+
+.logo-card i,
+.logo-card span {
+    font-size: 3.2rem;
+    color: var(--text-grey);
+    transition: color 0.4s, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+.logo-card .mongo-logo {
+    color: var(--color-mongo);
+}
+
+.logo-card .express-logo {
+    color: var(--color-express);
+}
+
+.logo-card .react-logo {
+    color: var(--color-react);
+}
+
+.logo-card .node-logo {
+    color: var(--color-node);
+}
+
+.logo-card .js-logo {
+    color: var(--color-js);
+}
+
+.logo-card .html-logo {
+    color: var(--color-html);
+}
+
+.logo-card .css-logo {
+    color: var(--color-css);
+}
+
+.logo-card .python-logo {
+    color: var(--color-python);
+}
+
+.logo-card .java-logo {
+    color: var(--color-java);
+}
+
+.logo-card .cpp-logo {
+    color: var(--color-cpp);
+}
+
+.logo-card .c-logo {
+    color: var(--color-c);
+}
+
+@keyframes skillTicker {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.logo-card::after {
+    content: attr(data-name);
+    position: absolute;
+    bottom: -20px;
+    font-family: sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #fff;
+    opacity: 0;
+    transition: bottom 0.3s, opacity 0.3s;
+}
+
+
+
+/* ==========================================================================
+   7. 3D project carousel layout
+   ========================================================================== */
+.projects-3d-sec {
+    align-items: center;
+    overflow: hidden;
+}
+
+.carousel-hint {
+    font-family: sans-serif;
+    font-weight: 700;
+    color: var(--text-grey);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-top: -2rem;
+    margin-bottom: 6rem;
+}
+
+.scene3d {
+    width: 320px;
+    height: 380px;
+    position: relative;
+    perspective: 1400px;
+    /* Depth controller */
+}
+
+.carousel3d {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    animation: rotate3dEngine 22s infinite linear;
+}
+
+/* Pause the 3D rotation completely when user mouse-hovers */
+.carousel3d:hover {
+    animation-play-state: paused;
+}
+
+.carousel__cell3d {
+    position: absolute;
+    width: 300px;
+    height: 360px;
+    left: 10px;
+    top: 10px;
+    background: rgba(12, 12, 18, 0.75);
+    border: 1px solid #1b1b2f;
+    border-radius: 24px;
+    backdrop-filter: blur(15px);
+    padding: 2.2rem;
+
+    /* Mathematical circular distribution layout placement */
+    transform: rotateY(calc(var(--item-index) * var(--angle))) translateZ(var(--tz));
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.4s, box-shadow 0.4s;
+}
+
+/* Bring focused card forward into 3D view plane layer on hover */
+.carousel__cell3d:hover {
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 35px rgba(146, 0, 255, 0.3);
+    transform: rotateY(calc(var(--item-index) * var(--angle))) translateZ(calc(var(--tz) + 40px)) scale(1.05);
+}
+
+.card-inner-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}
+
+.project-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.proj-num {
+    font-size: 0.85rem;
+    color: var(--accent-pink);
+}
+
+.card-inner-content h3 {
+    font-size: 1.3rem;
+    letter-spacing: -0.5px;
+    color: #fff;
+}
+
+.card-inner-content p {
+    font-family: sans-serif;
+    color: var(--text-grey);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.project-action-link {
+    font-size: 0.8rem;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent-pink);
+    padding-bottom: 4px;
+    align-self: flex-start;
+    transition: color 0.3s;
+}
+
+.project-action-link:hover {
+    color: var(--accent-pink);
+}
+
+/* ==========================================================================
+   8. Animation motion settings
+   ========================================================================== */
+@keyframes gridTravel {
+    0% {
+        transform: rotateX(60deg) translateY(0px);
+    }
+
+    100% {
+        transform: rotateX(60deg) translateY(60px);
+    }
+
+    /* Perfectly loops grid size */
+}
+
+@keyframes coreFloat {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes rotate3dEngine {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(-360deg);
+    }
+}
+
+/* ==========================================================================
+   8. Contact Section & Form Styling
+   ========================================================================== */
+.contact-sec {
+    background: linear-gradient(180deg, rgba(5, 5, 8, 0.9), rgba(146, 0, 255, 0.05));
+    border-top: 1px solid #14141f;
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.contact-info h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.5px;
+}
+
+.contact-info p {
+    font-family: sans-serif;
+    color: var(--text-grey);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    max-width: 400px;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.contact-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-pink);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: sans-serif;
+}
+
+.contact-item a,
+.contact-item p {
+    font-family: sans-serif;
+    color: var(--text-white);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+    color: var(--accent-purple);
+}
+
+/* Contact Form Styling */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form input,
+.contact-form textarea {
+    background: rgba(20, 20, 36, 0.6);
+    border: 1px solid #14141f;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    color: var(--text-white);
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #7c889b;
+    font-size: 0.9rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    background: rgba(20, 20, 36, 0.9);
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 20px rgba(146, 0, 255, 0.2);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+    font-family: sans-serif;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+    border: none;
+    color: var(--text-white);
+    padding: 1.2rem 2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    font-family: sans-serif;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    margin-top: 1rem;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(146, 0, 255, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   9. Multi-Viewport Adapters (Mobile Safety Scales)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .page-container {
+        padding: 0 2rem;
+    }
+
+    .navbar {
+        padding: 2rem;
+    }
+
+    .hero-interactive-zone {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+        text-align: center;
+        justify-items: center;
+    }
+
+    .btn-right-block {
+        justify-content: center;
+    }
+
+    .list-row {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --tz: 210px;
+        /* Pulls cards tighter inward so they stay contained inside mobile edges */
+    }
+
+    .giant-heading {
+        font-size: 11vw;
+    }
+
+    .scene3d {
+        width: 250px;
+        height: 320px;
+    }
+
+    .carousel__cell3d {
+        width: 230px;
+        height: 300px;
+    }
+}
